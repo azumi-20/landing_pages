@@ -3,37 +3,41 @@ import PageLayout from '../layouts/PageLayout.astro';
 import ServicePillars from '../components/sections/ServicePillars.astro';
 import MethodologySteps from '../components/sections/MethodologySteps.astro';
 import ContactStrip from '../components/sections/ContactStrip.astro';
+import { businessServices } from '../data/commercial';
 const challenges = [
   { title: 'Hay datos, pero cuesta decidir.', text: 'La información está repartida, los indicadores no coinciden y preparar reportes deja poco espacio para analizar.' },
   { title: 'Hay iniciativas, pero falta una ruta.', text: 'Las oportunidades se acumulan sin una prioridad compartida ni claridad sobre qué capacidades preparar primero.' },
   { title: 'Hay pilotos, pero el cambio no llega.', text: 'Una demostración funciona, pero integrarla, incorporarla al trabajo y sostenerla sigue pendiente.' }
 ];
+const frictions = [
+  { num: '01', title: 'Decisiones con datos parciales.', text: businessServices.find((s) => s.id === 'datos')?.need },
+  { num: '02', title: 'Iniciativas que no despegan.', text: businessServices.find((s) => s.id === 'acompanamiento')?.need },
+  { num: '03', title: 'Pilotos que no llegan al trabajo real.', text: businessServices.find((s) => s.id === 'ia')?.need }
+];
 ---
 <PageLayout title="Héctor Guerra | Consultoría en madurez, datos e IA" description="Consultoría independiente e implementación de datos e inteligencia artificial. Evalúo capacidades, diseño hojas de ruta y acompaño su ejecución." path="/">
   <main aria-labelledby="home-title">
     <section class="section-shell-hero section-deep relative overflow-hidden">
-      <div class="page-container grid gap-12 lg:grid-cols-[1.2fr_.8fr] items-center">
-        <div>
+      <div class="page-container">
+        <div class="max-w-3xl">
           <p class="section-eyebrow text-cyan-300">Héctor Guerra / Consultor independiente</p>
           <h1 id="home-title" class="text-4xl md:text-6xl font-bold text-white leading-[1.05] mb-7">Inteligencia aplicada<br />a desafíos reales.</h1>
-          <p class="text-xl text-slate-300 leading-relaxed max-w-2xl mb-5">Soy Héctor Guerra, consultor independiente en datos e inteligencia artificial. Te ayudo a evaluar capacidades, definir una hoja de ruta e implementar soluciones para tu empresa.</p>
-          <p class="text-slate-400 leading-relaxed max-w-xl mb-9">Una misma relación de trabajo para orientar las decisiones, construir lo necesario y acompañar la evolución de tu equipo.</p>
+          <p class="text-lg text-slate-300 leading-relaxed max-w-2xl mb-3">Datos que no deciden. Iniciativas sin ruta. Pilotos que no llegan al trabajo real.</p>
+          <p class="text-slate-400 leading-relaxed max-w-2xl mb-3">Mientras tanto, el tiempo se va en preparar reportes y las oportunidades se acumulan.</p>
+          <p class="text-slate-300 leading-relaxed max-w-2xl mb-9">Te ayudo a evaluar madurez, definir hoja de ruta e implementar datos, IA, automatización y software a medida.</p>
           <div class="flex flex-col sm:flex-row gap-4"><a href="/contacto" class="action-primary">Conversemos sobre tu desafío <span aria-hidden="true">↗</span></a><a href="/metodologia" class="action-secondary action-secondary-dark">Explorar cómo trabajo</a></div>
         </div>
-        <aside class="surface-card-dark surface-panel p-8 md:p-10">
-          <img src="/mi_foto_pro.jpeg" alt="Héctor Guerra" width="160" height="160" loading="eager" decoding="async" class="h-32 w-32 rounded-full object-cover border-2 border-cyan-300/30 mb-8" />
-          <p class="text-sm text-cyan-300 mb-3">Entender. Orientar. Construir.</p>
-          <h2 class="text-2xl font-bold text-white mb-5">El siguiente paso no tiene que ser el más grande. Tiene que tener sentido.</h2>
-          <p class="text-slate-300 leading-relaxed">Partimos de tus objetivos y capacidades reales. La tecnología viene después, cuando sabemos qué necesita cambiar y cómo evaluar su utilidad.</p>
-          <a href="/sobre-mi" class="inline-flex mt-7 font-semibold text-cyan-300">Conocé mi enfoque <span class="ml-2" aria-hidden="true">↗</span></a>
-        </aside>
       </div>
     </section>
     <section class="section-shell section-light" aria-labelledby="challenges-title"><div class="page-container">
-      <div class="section-intro"><p class="section-eyebrow text-slate-500">Primero, tu contexto</p><h2 id="challenges-title" class="section-title">La dificultad no siempre es la tecnología.</h2><p class="section-copy text-slate-600">A veces falta información confiable. Otras, una decisión compartida. Antes de construir, necesitamos entender qué está frenando a tu empresa.</p></div>
+      <div class="section-intro"><p class="section-eyebrow text-slate-500">El problema / Tu contexto</p><h2 id="challenges-title" class="section-title">La dificultad no siempre es la tecnología.</h2><p class="section-copy text-slate-600">A veces falta información confiable. Otras, una decisión compartida. Antes de construir, necesitamos entender qué está frenando a tu empresa.</p></div>
       <div class="grid gap-8 md:grid-cols-3">{challenges.map((item, i) => <article class="border-t border-slate-300 pt-6"><span class="text-sm font-semibold text-blue-700">0{i + 1}</span><h3 class="text-xl font-bold text-slate-950 mt-4 mb-3">{item.title}</h3><p class="text-slate-600 leading-relaxed">{item.text}</p></article>)}</div>
     </div></section>
-    <section class="section-shell section-muted" aria-labelledby="pillars-title"><div class="page-container"><div class="section-intro"><p class="section-eyebrow text-slate-500">Dos capacidades, una relación</p><h2 id="pillars-title" class="section-title">Orientar el cambio.<br />Hacerlo realidad.</h2><p class="section-copy text-slate-600">La estrategia sin ejecución se queda en intención. La implementación sin contexto puede resolver el problema equivocado. Trabajo en ambos lados.</p></div><ServicePillars /></div></section>
+    <section class="section-shell section-muted" aria-labelledby="frictions-title"><div class="page-container">
+      <div class="section-intro"><p class="section-eyebrow text-slate-500">El costo de dejarlo estar</p><h2 id="frictions-title" class="section-title">Mientras tanto, el problema sigue cobrando.</h2><p class="section-copy text-slate-600">Lo que parece esperable tiene un costo real: tiempo que no se dedica a analizar, decisiones que se postergan y esfuerzos que no llegan al trabajo diario.</p></div>
+      <div class="grid gap-8 md:grid-cols-3">{frictions.map((item) => <article class="border-t border-slate-300 pt-6"><span class="text-sm font-semibold text-blue-700">{item.num}</span><h3 class="text-xl font-bold text-slate-950 mt-4 mb-3">{item.title}</h3><p class="text-slate-600 leading-relaxed">{item.text}</p></article>)}</div>
+    </div></section>
+    <section class="section-shell section-light" aria-labelledby="pillars-title"><div class="page-container"><div class="section-intro"><p class="section-eyebrow text-slate-500">La solución / Dos capacidades, una relación</p><h2 id="pillars-title" class="section-title">Orientar el cambio.<br />Hacerlo realidad.</h2><p class="section-copy text-slate-600">La estrategia sin ejecución se queda en intención. La implementación sin contexto puede resolver el problema equivocado. Trabajo ambos lados: evaluamos, priorizamos y construimos lo que tu problema necesita — datos, IA, automatización o software a medida.</p></div><ServicePillars /></div></section>
     <section class="section-shell section-light" aria-labelledby="method-title"><div class="page-container"><div class="section-intro"><p class="section-eyebrow text-slate-500">Un recorrido de mejora continua</p><h2 id="method-title" class="section-title">Del punto de partida al siguiente avance.</h2><p class="section-copy text-slate-600">Evaluamos la madurez para trabajar con datos e incorporar IA. La meta no es alcanzar una puntuación: es desarrollar las capacidades que tu negocio necesita.</p></div><MethodologySteps /><a href="/metodologia" class="action-link mt-8">Conocer la metodología <span aria-hidden="true">↗</span></a></div></section>
     <ContactStrip originPath="/" />
   </main>

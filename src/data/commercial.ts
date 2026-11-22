@@ -155,18 +155,32 @@ export const VERIFIED_METRICS: readonly VerifiedMetric[] = [];
 
 export const businessServices = [
   {
-    id: 'madurez', group: 'consultoria', title: 'Madurez y hoja de ruta', icon: 'fa-route',
-    need: 'Querés avanzar con datos e IA, pero no está claro por dónde empezar ni qué preparar primero.',
-    work: 'Evaluamos objetivos, procesos, personas, datos y controles. Definimos el estado que necesitás alcanzar y priorizamos las brechas que importan.',
-    deliverables: ['Diagnóstico con evidencia y alcance acordado', 'Hoja de ruta con prioridades, dependencias y responsables'],
-    success: 'Claridad para decidir qué abordar primero y cómo evaluar el avance.'
+    id: 'madurez', group: 'consultoria', title: 'Madurez', icon: 'fa-magnifying-glass-chart',
+    need: 'Querés avanzar con datos e IA, pero no está claro qué capacidades tenés ni qué preparar primero.',
+    work: 'Evaluamos objetivos, procesos, personas, datos y controles dentro de un alcance acordado. Identificamos fortalezas y brechas con evidencia, no suposiciones.',
+    deliverables: ['Diagnóstico de capacidades con evidencia', 'Brechas priorizadas según el cambio que buscás'],
+    success: 'Sabés dónde estás parado y qué condiciones faltan antes de invertir.'
   },
   {
-    id: 'acompanamiento', group: 'consultoria', title: 'Adopción y acompañamiento', icon: 'fa-handshake',
-    need: 'Las iniciativas existen, pero falta alineación, responsables o una forma de sostener el cambio.',
-    work: 'Acompaño las decisiones, la adopción del equipo y la definición de responsabilidades. Revisamos resultados y ajustamos la ruta con criterio de negocio.',
-    deliverables: ['Acuerdos de gobierno, uso y responsabilidades', 'Sesiones de seguimiento y prioridades de evolución'],
-    success: 'Un equipo que entiende el cambio, lo incorpora y sabe cuándo corregir el rumbo.'
+    id: 'hoja-de-ruta', group: 'consultoria', title: 'Hoja de ruta', icon: 'fa-route',
+    need: 'Tenés el diagnóstico, pero falta decidir qué abordar primero y en qué orden.',
+    work: 'Definimos el estado objetivo y priorizamos iniciativas según valor, esfuerzo, riesgos y dependencias. Acordamos criterios de éxito y responsables.',
+    deliverables: ['Estado objetivo acorde al negocio', 'Iniciativas priorizadas con dependencias y responsables'],
+    success: 'Una ruta accionable para decidir qué hacer primero y cómo medir el avance.'
+  },
+  {
+    id: 'adopcion', group: 'consultoria', title: 'Adopción', icon: 'fa-users',
+    need: 'La solución existe, pero el equipo no la usa o no la entiende.',
+    work: 'Trabajamos con el equipo para que entienda el cambio, lo incorpore al trabajo diario y sepa cuándo pedir ayuda o corregir.',
+    deliverables: ['Sesiones de transferencia y uso con el equipo', 'Definición de responsables y prácticas de uso'],
+    success: 'El equipo usa lo construido y lo sostiene sin depender de mí.'
+  },
+  {
+    id: 'acompanamiento', group: 'consultoria', title: 'Acompañamiento', icon: 'fa-handshake',
+    need: 'Las iniciativas avanzan, pero falta seguimiento y decisiones de evolución.',
+    work: 'Revisamos resultados, ajustamos prioridades y tomamos decisiones de evolución con criterio de negocio.',
+    deliverables: ['Sesiones de seguimiento y revisión de resultados', 'Prioridades de evolución ajustadas a la realidad'],
+    success: 'El cambio no se estanca; se ajusta y crece con el negocio.'
   },
   {
     id: 'datos', group: 'ingenieria', title: 'Datos confiables para decidir', icon: 'fa-database',
@@ -174,6 +188,13 @@ export const businessServices = [
     work: 'Diseño e implemento integraciones, flujos de datos, controles de calidad e indicadores conectados con tus decisiones.',
     deliverables: ['Flujos de datos integrados y documentados', 'Indicadores, validaciones y seguimiento de fallos'],
     success: 'Evaluamos calidad, disponibilidad y utilidad de la información frente al punto de partida.'
+  },
+  {
+    id: 'integracion', group: 'ingenieria', title: 'Integración de sistemas', icon: 'fa-network-wired',
+    need: 'Tus sistemas no se hablan entre sí y la información se copia a mano o se pierde entre áreas.',
+    work: 'Conecto las herramientas que ya usás mediante integraciones e interfaces acordadas. Evito reemplazos innecesarios y mantengo una fuente de verdad para los datos que circulan.',
+    deliverables: ['Integraciones entre sistemas existentes', 'Contratos de datos, manejo de errores y monitoreo de fallos'],
+    success: 'La información fluye sin copias manuales y cada área trabaja con los mismos datos.'
   },
   {
     id: 'ia', group: 'ingenieria', title: 'Inteligencia artificial aplicada', icon: 'fa-brain',
